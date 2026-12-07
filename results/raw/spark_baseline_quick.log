@@ -1,0 +1,1 @@
+model=baseline | t0/off: mean 100.7 [136 73 118 67 110] | t1/low: mean  75.3 [98 55 74 67 83] | t1/high: mean  77.5 [102 59 96 56 75] | c4 agg 130.4

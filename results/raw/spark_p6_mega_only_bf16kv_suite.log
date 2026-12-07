@@ -1,0 +1,18 @@
+code_py          CODE       ttft=0.09634999999999999 dec=265.845 tpr=None n=402.0 pass=True PASS 7
+
+code_rs          CODE       ttft=0.09315000000000001 dec=243.865 tpr=None n=498.0 pass=True shape only (no rustc on box)
+math_shop        MATH       ttft=0.0949 dec=264.65 tpr=None n=334.5 pass=True FINAL: 20.28
+math_train       MATH       ttft=0.09455 dec=250.18 tpr=None n=441.5 pass=True FINAL: 11:55 AM, 192 km
+prose_gpu        PROSE      ttft=0.06555 dec=96.39 tpr=None n=512.0 pass=True 363 words
+prose_um         PROSE      ttft=0.0911 dec=96.125 tpr=None n=512.0 pass=True 380 words
+struct_table     STRUCTURED ttft=0.09625 dec=127.96000000000001 tpr=None n=512.0 pass=True 8 table lines
+struct_plan      STRUCTURED ttft=0.08335000000000001 dec=105.89500000000001 tpr=None n=512.0 pass=True 10 table lines
+narr_lighthouse  NARRATIVE  ttft=0.0834 dec=98.27000000000001 tpr=None n=512.0 pass=True 36 quotes, 375 words
+narr_market      NARRATIVE  ttft=0.08285000000000001 dec=90.91 tpr=None n=512.0 pass=True 27 quotes, 372 words
+json_order       JSON       ttft=0.1215 dec=261.41499999999996 tpr=None n=73.0 pass=True missing=[] extra=[] badtype=[] wrong=[]
+json_meeting     JSON       ttft=0.12425 dec=233.045 tpr=None n=134.0 pass=True missing=[] extra=[] badtype=[] wrong=[]
+chat_short       CHAT       ttft=0.06845 dec=103.545 tpr=None n=82.0 pass=True 2 sentences
+chat_summary     CHAT       ttft=0.6473500000000001 dec=114.22 tpr=None n=295.5 pass=True 198 words
+tool_weather     TOOL       ttft=0.38795 dec=None tpr=None n=38.0 pass=True get_weather({"city": "Atlanta", "unit": "f"}) finish=tool_calls
+tool_flights     TOOL       ttft=0.7831 dec=None tpr=None n=74.0 pass=True search_flights({"origin": "BOS", "destination": "SFO", "date": "2026-02-14", "passengers": 2}) finish=tool_calls
+MEAN decode 168.02 tok/s over 14 prompts; pass 16/16

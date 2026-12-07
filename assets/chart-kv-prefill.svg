@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 390" width="1040" height="390" role="img">
+<rect x="0.5" y="0.5" width="1039" height="389" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="36.0" y="46.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">Cold prefill throughput (2K to 32K) and KV cache modes</text>
+<text x="36.0" y="74.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9ea7b3" text-anchor="start">Left: cold prompt prefill on 1x DGX Spark (unique prefix per run, zero radix cache hits). Right: allocated KV tokens.</text>
+<rect x="36" y="102" width="490" height="244" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="56.0" y="132.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Cold prefill speed (tok/s)</text>
+<rect x="276" y="120" width="12" height="10" rx="2" fill="#ffffff"/>
+<text x="294.0" y="129.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ffffff" text-anchor="start">BF16 KV</text>
+<rect x="371" y="120" width="12" height="10" rx="2" fill="#b1bac4"/>
+<text x="389.0" y="129.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ffffff" text-anchor="start">FP8 KV</text>
+<rect x="89" y="201.1" width="38" height="104.9" rx="4" fill="#ffffff"/>
+<text x="108.0" y="195.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3,448</text>
+<rect x="135" y="201.9" width="38" height="104.1" rx="4" fill="#b1bac4"/>
+<text x="154.0" y="195.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b1bac4" text-anchor="middle">3,422</text>
+<text x="131.0" y="328.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9ea7b3" text-anchor="middle">2K (0.6s)</text>
+<rect x="239" y="186.1" width="38" height="119.9" rx="4" fill="#ffffff"/>
+<text x="258.0" y="180.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3,941</text>
+<rect x="285" y="214.9" width="38" height="91.1" rx="4" fill="#b1bac4"/>
+<text x="304.0" y="208.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b1bac4" text-anchor="middle">2,995</text>
+<text x="281.0" y="328.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9ea7b3" text-anchor="middle">8K (2.1s)</text>
+<rect x="389" y="178.9" width="38" height="127.1" rx="4" fill="#ffffff"/>
+<text x="408.0" y="172.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4,177</text>
+<rect x="435" y="186.0" width="38" height="120.0" rx="4" fill="#b1bac4"/>
+<text x="454.0" y="180.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b1bac4" text-anchor="middle">3,942</text>
+<text x="431.0" y="328.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9ea7b3" text-anchor="middle">32K (7.9s)</text>
+<rect x="548" y="102" width="456" height="244" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="568.0" y="132.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">KV cache capacity vs decode speed</text>
+<text x="568.0" y="176.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Lossless BF16 KV</text>
+<text x="984.0" y="176.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="end">1.03M tok  |  168.0 suite / 193.0 t0</text>
+<rect x="568" y="186" width="416" height="16" rx="4" fill="#21262d"/>
+<rect x="568" y="186" width="119.4" height="16" rx="4" fill="#ffffff"/>
+<text x="568.0" y="234.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">FP8 KV (fp8_e4m3)</text>
+<text x="984.0" y="234.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#c9d1d9" text-anchor="end">2.04M tok  |  167.0 suite / 182.0 t0</text>
+<rect x="568" y="244" width="416" height="16" rx="4" fill="#21262d"/>
+<rect x="568" y="244" width="235.4" height="16" rx="4" fill="#c9d1d9"/>
+<text x="568.0" y="292.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">FP4 KV (fp4_e4m3_block16)</text>
+<text x="984.0" y="292.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8b949e" text-anchor="end">3.45M tok  |  164.7 suite / 177.5 t0</text>
+<rect x="568" y="302" width="416" height="16" rx="4" fill="#21262d"/>
+<rect x="568" y="302" width="398.9" height="16" rx="4" fill="#8b949e"/>
+<text x="36.0" y="374.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ea7b3" text-anchor="start">Memory budget: --mem-fraction-static 0.74, ~40.7 GB model weights on 128 GB unified memory.</text>
+</svg>

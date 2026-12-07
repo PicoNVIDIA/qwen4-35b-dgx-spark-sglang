@@ -1,0 +1,151 @@
+<!doctype html><meta charset='utf-8'><title>Qwen4-35B DGX Spark Repo Preview</title><style>body{margin:0;background:#0d1117;color:#ffffff;font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}.w{max-width:980px;margin:0 auto;padding:24px 20px 60px}svg{width:100%;height:auto;display:block;margin:0 0 18px}h2{font-size:20px;border-bottom:1px solid #30363d;padding-bottom:6px;margin:28px 0 14px}</style><div class='w'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 412" width="1280" height="412" role="img">
+<defs><clipPath id="c"><rect width="1280" height="412" rx="12"/></clipPath><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30363d"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<g clip-path="url(#c)"><rect width="1280" height="412" fill="#0d1117"/>
+<polygon points="950,48 982,48 874,258 842,258" fill="url(#g)" opacity="0.16"/>
+<polygon points="1010,48 1042,48 934,258 902,258" fill="url(#g)" opacity="0.26"/>
+<polygon points="1070,48 1102,48 994,258 962,258" fill="url(#g)" opacity="0.36"/>
+<polygon points="1130,48 1162,48 1054,258 1022,258" fill="url(#g)" opacity="0.46"/>
+<polygon points="1190,48 1222,48 1114,258 1082,258" fill="url(#g)" opacity="0.56"/>
+<polygon points="1250,48 1282,48 1174,258 1142,258" fill="url(#g)" opacity="0.66"/>
+<rect x="0" y="0" width="1280" height="48" fill="#1f242c"/>
+<line x1="0" y1="48" x2="1280" y2="48" stroke="#30363d" stroke-width="2"/>
+<text x="640.0" y="31.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#c9d1d9" text-anchor="middle" letter-spacing="2.5">PERSONAL RESEARCH BUILD - EXPERIMENTAL</text>
+<rect x="0" y="48" width="10" height="364" fill="#ffffff"/>
+<text x="58.0" y="96.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" letter-spacing="2.2">PURE SGLANG  /  1x DGX SPARK (GB10, SM121)  /  1M-3.45M CONTEXT</text>
+<text x="56.0" y="172.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#ffffff" text-anchor="start">Qwen4-35B-A3B NVFP4</text>
+<text x="58.0" y="214.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#9ea7b3" text-anchor="start">KL-QAT top-4 routing + on-policy DFlash2 + 64K Marlin shortlist + NV mega-runtime</text>
+<rect x="58.0" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="80.0" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">193.0</text>
+<text x="80.0" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">tok/s single-stream</text>
+<rect x="353.5" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="375.5" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">168.0</text>
+<text x="375.5" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">tok/s 14-prompt suite</text>
+<rect x="649.0" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="671.0" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">4,177</text>
+<text x="671.0" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">tok/s 32K cold prefill</text>
+<rect x="944.5" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="966.5" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">1.03M</text>
+<text x="966.5" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">lossless BF16 KV (3.45M FP4)</text>
+</g></svg>
+<h2>Per-Workload Decode</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 672" width="1040" height="672" role="img">
+<rect x="0.5" y="0.5" width="1039" height="671" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="36.0" y="46.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">Decode throughput by workload (1x DGX Spark, 1.03M lossless BF16 KV)</text>
+<text x="36.0" y="74.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9ea7b3" text-anchor="start">Greedy single-stream decode (tok/s), mean of 2 runs per prompt. All 16/16 checks pass.</text>
+<rect x="36" y="90" width="16" height="10" rx="2" fill="#ffffff"/>
+<text x="58.0" y="99.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">This build (168.0 tok/s mean)</text>
+<rect x="290" y="90" width="16" height="10" rx="2" fill="#484f58"/>
+<text x="312.0" y="99.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ea7b3" text-anchor="start">Baseline SGLang (94.7 tok/s mean)</text>
+<text x="216.0" y="143.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Code (Python)</text>
+<rect x="230" y="127" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="127" width="587.7" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="133" width="330.3" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="143.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">265.9  (+78%)</text>
+<text x="216.0" y="179.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Math (Shop)</text>
+<rect x="230" y="163" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="163" width="585.0" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="169" width="330.7" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="179.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">264.6  (+77%)</text>
+<text x="216.0" y="215.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">JSON (Order)</text>
+<rect x="230" y="199" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="199" width="577.9" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="205" width="388.2" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="215.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">261.4  (+49%)</text>
+<text x="216.0" y="251.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Math (Train)</text>
+<rect x="230" y="235" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="235" width="553.0" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="241" width="263.9" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="251.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">250.2  (+110%)</text>
+<text x="216.0" y="287.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Code (Rust)</text>
+<rect x="230" y="271" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="271" width="539.1" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="277" width="298.3" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="287.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">243.9  (+81%)</text>
+<text x="216.0" y="323.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">JSON (Meeting)</text>
+<rect x="230" y="307" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="307" width="515.2" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="313" width="316.4" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="323.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">233.1  (+63%)</text>
+<text x="216.0" y="359.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Structured (Table)</text>
+<rect x="230" y="343" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="343" width="282.9" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="349" width="144.7" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="359.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">128.0  (+95%)</text>
+<text x="216.0" y="395.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Chat (Summary)</text>
+<rect x="230" y="379" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="379" width="252.5" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="385" width="152.9" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="395.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">114.2  (+65%)</text>
+<text x="216.0" y="431.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Structured (Plan)</text>
+<rect x="230" y="415" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="415" width="234.1" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="421" width="117.3" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="431.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">105.9  (+100%)</text>
+<text x="216.0" y="467.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Chat (Short)</text>
+<rect x="230" y="451" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="451" width="228.9" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="457" width="131.0" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="467.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">103.5  (+75%)</text>
+<text x="216.0" y="503.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Narrative (Lighthouse)</text>
+<rect x="230" y="487" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="487" width="217.2" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="493" width="115.0" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="503.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">98.3  (+89%)</text>
+<text x="216.0" y="539.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Prose (GPU)</text>
+<rect x="230" y="523" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="523" width="213.1" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="529" width="117.2" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="539.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">96.4  (+82%)</text>
+<text x="216.0" y="575.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Prose (Unified Mem)</text>
+<rect x="230" y="559" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="559" width="212.5" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="565" width="117.4" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="575.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">96.1  (+81%)</text>
+<text x="216.0" y="611.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="end">Narrative (Market)</text>
+<rect x="230" y="595" width="630" height="22" rx="4" fill="#21262d" opacity="0.5"/>
+<rect x="230" y="595" width="201.0" height="22" rx="4" fill="#ffffff"/>
+<rect x="230" y="601" width="108.1" height="10" rx="2" fill="#484f58"/>
+<text x="872.0" y="611.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">90.9  (+86%)</text>
+<text x="36.0" y="656.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ea7b3" text-anchor="start">Source: results/raw/spark_p6_mega_only_bf16kv_suite.log vs results/raw/spark_baseline_suite.log</text>
+</svg>
+<h2>Prefill and KV Cache Modes</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 390" width="1040" height="390" role="img">
+<rect x="0.5" y="0.5" width="1039" height="389" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="36.0" y="46.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">Cold prefill throughput (2K to 32K) and KV cache modes</text>
+<text x="36.0" y="74.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9ea7b3" text-anchor="start">Left: cold prompt prefill on 1x DGX Spark (unique prefix per run, zero radix cache hits). Right: allocated KV tokens.</text>
+<rect x="36" y="102" width="490" height="244" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="56.0" y="132.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Cold prefill speed (tok/s)</text>
+<rect x="276" y="120" width="12" height="10" rx="2" fill="#ffffff"/>
+<text x="294.0" y="129.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ffffff" text-anchor="start">BF16 KV</text>
+<rect x="371" y="120" width="12" height="10" rx="2" fill="#b1bac4"/>
+<text x="389.0" y="129.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ffffff" text-anchor="start">FP8 KV</text>
+<rect x="89" y="201.1" width="38" height="104.9" rx="4" fill="#ffffff"/>
+<text x="108.0" y="195.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3,448</text>
+<rect x="135" y="201.9" width="38" height="104.1" rx="4" fill="#b1bac4"/>
+<text x="154.0" y="195.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b1bac4" text-anchor="middle">3,422</text>
+<text x="131.0" y="328.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9ea7b3" text-anchor="middle">2K (0.6s)</text>
+<rect x="239" y="186.1" width="38" height="119.9" rx="4" fill="#ffffff"/>
+<text x="258.0" y="180.1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3,941</text>
+<rect x="285" y="214.9" width="38" height="91.1" rx="4" fill="#b1bac4"/>
+<text x="304.0" y="208.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b1bac4" text-anchor="middle">2,995</text>
+<text x="281.0" y="328.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9ea7b3" text-anchor="middle">8K (2.1s)</text>
+<rect x="389" y="178.9" width="38" height="127.1" rx="4" fill="#ffffff"/>
+<text x="408.0" y="172.9" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4,177</text>
+<rect x="435" y="186.0" width="38" height="120.0" rx="4" fill="#b1bac4"/>
+<text x="454.0" y="180.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b1bac4" text-anchor="middle">3,942</text>
+<text x="431.0" y="328.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9ea7b3" text-anchor="middle">32K (7.9s)</text>
+<rect x="548" y="102" width="456" height="244" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="568.0" y="132.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">KV cache capacity vs decode speed</text>
+<text x="568.0" y="176.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Lossless BF16 KV</text>
+<text x="984.0" y="176.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="end">1.03M tok  |  168.0 suite / 193.0 t0</text>
+<rect x="568" y="186" width="416" height="16" rx="4" fill="#21262d"/>
+<rect x="568" y="186" width="119.4" height="16" rx="4" fill="#ffffff"/>
+<text x="568.0" y="234.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">FP8 KV (fp8_e4m3)</text>
+<text x="984.0" y="234.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#c9d1d9" text-anchor="end">2.04M tok  |  167.0 suite / 182.0 t0</text>
+<rect x="568" y="244" width="416" height="16" rx="4" fill="#21262d"/>
+<rect x="568" y="244" width="235.4" height="16" rx="4" fill="#c9d1d9"/>
+<text x="568.0" y="292.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">FP4 KV (fp4_e4m3_block16)</text>
+<text x="984.0" y="292.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8b949e" text-anchor="end">3.45M tok  |  164.7 suite / 177.5 t0</text>
+<rect x="568" y="302" width="416" height="16" rx="4" fill="#21262d"/>
+<rect x="568" y="302" width="398.9" height="16" rx="4" fill="#8b949e"/>
+<text x="36.0" y="374.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ea7b3" text-anchor="start">Memory budget: --mem-fraction-static 0.74, ~40.7 GB model weights on 128 GB unified memory.</text>
+</svg>
+</div>

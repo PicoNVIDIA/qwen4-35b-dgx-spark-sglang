@@ -1,0 +1,40 @@
+{
+  "hardware": "1x DGX Spark (GB10, SM121, 128 GB unified memory, 10x Cortex-X925 P-cores pinned)",
+  "engine": "SGLang (lmsysorg/sglang:qwen4 + 6 mounted Python patches)",
+  "headline": [
+    {"id": "baseline", "label": "Baseline SGLang (930K BF16)", "suite": 94.72, "t0_off": 100.7, "c4": 130.4, "pass": "16/16", "source": "results/raw/spark_baseline_suite.log"},
+    {"id": "champion_bf16", "label": "This build (1.03M BF16)", "suite": 168.02, "t0_off": 193.0, "c4": 219.2, "pass": "16/16", "source": "results/raw/spark_p6_mega_only_bf16kv_suite.log"}
+  ],
+  "workloads": [
+    {"name": "Code (Python)", "category": "CODE", "baseline": 149.44, "champion": 265.85, "base_ttft_ms": 179, "champ_ttft_ms": 96},
+    {"name": "Math (Shop)", "category": "MATH", "baseline": 149.58, "champion": 264.65, "base_ttft_ms": 165, "champ_ttft_ms": 95},
+    {"name": "JSON (Order)", "category": "JSON", "baseline": 175.63, "champion": 261.42, "base_ttft_ms": 181, "champ_ttft_ms": 122},
+    {"name": "Math (Train)", "category": "MATH", "baseline": 119.38, "champion": 250.18, "base_ttft_ms": 160, "champ_ttft_ms": 95},
+    {"name": "Code (Rust)", "category": "CODE", "baseline": 134.95, "champion": 243.87, "base_ttft_ms": 170, "champ_ttft_ms": 93},
+    {"name": "JSON (Meeting)", "category": "JSON", "baseline": 143.14, "champion": 233.05, "base_ttft_ms": 296, "champ_ttft_ms": 124},
+    {"name": "Structured (Table)", "category": "STRUCTURED", "baseline": 65.46, "champion": 127.96, "base_ttft_ms": 127, "champ_ttft_ms": 96},
+    {"name": "Chat (Summary)", "category": "CHAT", "baseline": 69.18, "champion": 114.22, "base_ttft_ms": 779, "champ_ttft_ms": 647},
+    {"name": "Structured (Plan)", "category": "STRUCTURED", "baseline": 53.06, "champion": 105.90, "base_ttft_ms": 132, "champ_ttft_ms": 83},
+    {"name": "Chat (Short)", "category": "CHAT", "baseline": 59.26, "champion": 103.55, "base_ttft_ms": 112, "champ_ttft_ms": 68},
+    {"name": "Narrative (Lighthouse)", "category": "NARRATIVE", "baseline": 52.01, "champion": 98.27, "base_ttft_ms": 130, "champ_ttft_ms": 83},
+    {"name": "Prose (GPU)", "category": "PROSE", "baseline": 53.02, "champion": 96.39, "base_ttft_ms": 117, "champ_ttft_ms": 66},
+    {"name": "Prose (Unified Mem)", "category": "PROSE", "baseline": 53.13, "champion": 96.13, "base_ttft_ms": 132, "champ_ttft_ms": 91},
+    {"name": "Narrative (Market)", "category": "NARRATIVE", "baseline": 48.89, "champion": 90.91, "base_ttft_ms": 122, "champ_ttft_ms": 83}
+  ],
+  "kv_modes": [
+    {"id": "champion_bf16", "label": "Lossless BF16 KV", "kv_tokens": 1033536, "kv_label": "1.03M", "suite": 168.02, "t0_off": 193.0, "t0_peak": 255, "t1_low": 135.2, "t1_high": 131.8, "c4": 219.2, "pass": "16/16", "source": "results/raw/spark_p6_mega_only_bf16kv_suite.log"},
+    {"id": "champion_fp8", "label": "FP8 KV (fp8_e4m3)", "kv_tokens": 2037376, "kv_label": "2.04M", "suite": 166.99, "t0_off": 182.0, "t0_peak": 238, "t1_low": 138.7, "t1_high": 134.3, "c4": 221.1, "pass": "16/16", "source": "results/raw/spark_p6_mega_only_fp8kv_suite.log"},
+    {"id": "champion_fp4", "label": "FP4 KV (fp4_e4m3_block16)", "kv_tokens": 3451904, "kv_label": "3.45M", "suite": 164.72, "t0_off": 177.5, "t0_peak": 227, "t1_low": 143.1, "t1_high": 143.7, "c4": 210.8, "pass": "16/16", "source": "results/raw/spark_p6_mega_only_fp4kv_suite.log"}
+  ],
+  "prefill": [
+    {"ctx": "2K", "tokens": 2090, "bf16_tps": 3448.0, "bf16_s": 0.606, "fp8_tps": 3421.6, "fp8_s": 0.611},
+    {"ctx": "8K", "tokens": 8246, "bf16_tps": 3941.1, "bf16_s": 2.092, "fp8_tps": 2994.8, "fp8_s": 2.753},
+    {"ctx": "32K", "tokens": 32816, "bf16_tps": 4177.4, "bf16_s": 7.856, "fp8_tps": 3941.6, "fp8_s": 8.326}
+  ],
+  "quality": [
+    {"suite": "16-prompt executable suite (Spark, greedy)", "result": "16 / 16 PASS", "baseline": "16 / 16 PASS", "source": "results/raw/spark_p6_mega_only_bf16kv_suite.log"},
+    {"suite": "arith 400 (thinking=none, B200)", "result": "389 / 400 (97.3%)", "baseline": "272 / 400 (68.0% BF16)", "source": "results/raw/arith_target_c_nvfp4_qat_top4.log"},
+    {"suite": "hard_arith 200 (thinking=high, B200)", "result": "200 / 200 (100.0%)", "baseline": "196 / 200 (top-6)", "source": "results/raw/arith_hard_target_c_nvfp4_qat_top4.log"},
+    {"suite": "eval_quality 20 (code/math/JSON/24K recall, B200)", "result": "19 / 20 (95.0%)", "baseline": "17 / 20 (85.0% BF16)", "source": "results/raw/eval_target_c_nvfp4_qat_top4.log"}
+  ]
+}

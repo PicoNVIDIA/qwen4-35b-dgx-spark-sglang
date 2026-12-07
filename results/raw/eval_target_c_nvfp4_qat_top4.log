@@ -1,0 +1,36 @@
+=== Quality Eval on target_c_nvfp4_qat_top4 (http://127.0.0.1:8510/v1) ===
+  [PASS] coding:lru_cache OK
+  [PASS] coding:merge_intervals OK
+  [PASS] coding:expr_eval OK
+  [PASS] coding:topo_sort OK
+  [PASS] coding:csv_parse OK
+  [PASS] coding:token_bucket OK
+  [PASS] math:mod_pow got='11' exp='11'
+  [PASS] math:derangements got='265' exp='265'
+  [PASS] math:finance_reconcile got='4474.03' exp='4474.03'
+  [PASS] math:simpsons_paradox got='A' exp='A'
+  [FAIL] math:fencing_token got='\\texttt{if (token >= last\\_seen) accept; else reject;' exp='token >= last_seen'
+  [PASS] math:stars_bars got='220' exp='220'
+  [PASS] struct:json_extract {"invoice_id": "9921", "net_usd": 2749.75, "items_count": 3, "unbilled_vendors": ["Datadog"]}
+  [PASS] struct:typed_tool_call {'code': '00419', 'severity': 1, 'service': 'billing'}
+  [PASS] struct:tool_abstain The capital of Japan is **Tokyo**.
+  [PASS] struct:constrained_writing words=58 bad=[] facts=True
+  [PASS] longctx:lc_deploy ptoks=77380
+  [PASS] longctx:lc_sqlstate ptoks=77380
+  [PASS] longctx:lc_header ptoks=77380
+  [PASS] longctx:lc_no_hallucinate_usd 
+3. **function / header:** `strip_hop_headers` (in `edge-proxy`) dropped the `idempotency-key` header on retries (retry_source=`edge-gw`).
+
+4. **financial loss:** not reported. no usd figure appears anywhere in the logs.
+
+=== Distribution Comparison vs Reference ===
+{
+  "ref_model": "qwen4-bf16",
+  "ref_score": "17/20",
+  "prefix_token_agreement": 0.9508196721311475,
+  "mean_abs_logprob_diff_on_matched": 0.11268643850822357,
+  "exact_16tok_prompts": "1/4"
+}
+
+QUALITY SCORE: 19/20 (95.0%) in 29.8s
+Saved -> /root/qwen4-spark/results/eval_target_c_nvfp4_qat_top4.json

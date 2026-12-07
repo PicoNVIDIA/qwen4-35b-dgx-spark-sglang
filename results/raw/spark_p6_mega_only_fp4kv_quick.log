@@ -1,0 +1,1 @@
+model=p6_mega_only_fp4kv | t0/off: mean 177.5 [220 139 227 111 189] | t1/low: mean 143.1 [184 106 165 105 154] | t1/high: mean 143.7 [192 103 158 103 162] | c4 agg 210.8

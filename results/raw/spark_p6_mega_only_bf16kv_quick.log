@@ -1,0 +1,1 @@
+model=p6_mega_only_bf16kv | t0/off: mean 193.0 [230 144 255 131 205] | t1/low: mean 135.2 [188 98 128 131 132] | t1/high: mean 131.8 [181 105 136 109 129] | c4 agg 219.2

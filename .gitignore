@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.safetensors
+*.pt
+assets/*.png
+assets/*.mp4

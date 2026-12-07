@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 412" width="1280" height="412" role="img">
+<defs><clipPath id="c"><rect width="1280" height="412" rx="12"/></clipPath><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30363d"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<g clip-path="url(#c)"><rect width="1280" height="412" fill="#0d1117"/>
+<polygon points="950,48 982,48 874,258 842,258" fill="url(#g)" opacity="0.16"/>
+<polygon points="1010,48 1042,48 934,258 902,258" fill="url(#g)" opacity="0.26"/>
+<polygon points="1070,48 1102,48 994,258 962,258" fill="url(#g)" opacity="0.36"/>
+<polygon points="1130,48 1162,48 1054,258 1022,258" fill="url(#g)" opacity="0.46"/>
+<polygon points="1190,48 1222,48 1114,258 1082,258" fill="url(#g)" opacity="0.56"/>
+<polygon points="1250,48 1282,48 1174,258 1142,258" fill="url(#g)" opacity="0.66"/>
+<rect x="0" y="0" width="1280" height="48" fill="#1f242c"/>
+<line x1="0" y1="48" x2="1280" y2="48" stroke="#30363d" stroke-width="2"/>
+<text x="640.0" y="31.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#c9d1d9" text-anchor="middle" letter-spacing="2.5">PERSONAL RESEARCH BUILD - EXPERIMENTAL</text>
+<rect x="0" y="48" width="10" height="364" fill="#ffffff"/>
+<text x="58.0" y="96.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" letter-spacing="2.2">PURE SGLANG  /  1x DGX SPARK (GB10, SM121)  /  1M-3.45M CONTEXT</text>
+<text x="56.0" y="172.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#ffffff" text-anchor="start">Qwen4-35B-A3B NVFP4</text>
+<text x="58.0" y="214.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#9ea7b3" text-anchor="start">KL-QAT top-4 routing + on-policy DFlash2 + 64K Marlin shortlist + NV mega-runtime</text>
+<rect x="58.0" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="80.0" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">193.0</text>
+<text x="80.0" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">tok/s single-stream</text>
+<rect x="353.5" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="375.5" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">168.0</text>
+<text x="375.5" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">tok/s 14-prompt suite</text>
+<rect x="649.0" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="671.0" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">4,177</text>
+<text x="671.0" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">tok/s 32K cold prefill</text>
+<rect x="944.5" y="254" width="277.5" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="966.5" y="312.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="start">1.03M</text>
+<text x="966.5" y="348.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9ea7b3" text-anchor="start">lossless BF16 KV (3.45M FP4)</text>
+</g></svg>

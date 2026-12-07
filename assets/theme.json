@@ -1,0 +1,36 @@
+{
+  "font": "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
+  "radius": 12,
+  "bg": "#0d1117",
+  "panel": "#161b22",
+  "panel_border": "#30363d",
+  "grid": "#21262d",
+  "text": "#ffffff",
+  "muted": "#9ea7b3",
+  "accent": "#ffffff",
+  "accent_bright": "#ffffff",
+  "accent_dim": "#30363d",
+  "danger_bg": "#1f242c",
+  "danger_border": "#30363d",
+  "danger_text": "#c9d1d9",
+  "baseline": "#484f58",
+  "secondary": "#b1bac4",
+  "series": {
+    "baseline": "#484f58",
+    "champion_bf16": "#ffffff",
+    "champion_fp8": "#c9d1d9",
+    "champion_fp4": "#8b949e"
+  },
+  "banner": {
+    "warning": "PERSONAL RESEARCH BUILD - EXPERIMENTAL",
+    "kicker": "PURE SGLANG  /  1x DGX SPARK (GB10, SM121)  /  1M-3.45M CONTEXT",
+    "title": "Qwen4-35B-A3B NVFP4",
+    "subtitle": "KL-QAT top-4 routing + on-policy DFlash2 + 64K Marlin shortlist + NV mega-runtime",
+    "tiles": [
+      {"big": "193.0", "small": "tok/s single-stream"},
+      {"big": "168.0", "small": "tok/s 14-prompt suite"},
+      {"big": "4,177", "small": "tok/s 32K cold prefill"},
+      {"big": "1.03M", "small": "lossless BF16 KV (3.45M FP4)"}
+    ]
+  }
+}
