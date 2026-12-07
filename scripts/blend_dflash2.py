@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Create blended DFlash2 checkpoints: w = shipped + alpha * (tuned - shipped)."""
 import argparse
 import os

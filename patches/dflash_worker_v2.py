@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # Modified from SGLang (Apache-2.0), Copyright SGLang Authors.
 # Upstream: python/sglang/srt/speculative/dflash_worker_v2.py
 # Base image: lmsysorg/sglang:qwen4@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """8x B200 FSDP2 KL-Distillation QAT + Top-k Recovery Trainer for Qwen4-35B-A3B.
 
 Runs inside qwen4-train:v2 (transformers 5.27+, torch 2.14, fla) via:

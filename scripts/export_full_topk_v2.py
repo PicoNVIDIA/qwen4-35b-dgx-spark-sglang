@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """GPU-accelerated ModelOpt MIXED_PRECISION + Full-Expert NVFP4 exporter for Qwen4-35B-A3B.
 
 Re-quantizes trained dense linears + all 40x256 routed MoE experts (gate_up_proj, down_proj)

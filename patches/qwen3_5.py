@@ -1,5 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
 # Copyright 2025 Qwen Team
 # Copyright 2025 SGLang Team
+# Modified from SGLang (python/sglang/srt/models/qwen3_5.py) for W4A16_NVFP4 dense projections.
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at

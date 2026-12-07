@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Build a 40,000-prompt balanced dataset (60% non-thinking prose/narrative/chat/structured/code/JSON,
 40% thinking reasoning/math/code/tools) from offline HF datasets for Stage 4B on-policy DFlash2."""
 import glob, json, os, random

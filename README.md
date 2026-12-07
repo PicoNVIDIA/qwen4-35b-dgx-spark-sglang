@@ -10,7 +10,7 @@
 </p>
 
 > [!NOTE]
-> Personal experimental research recipe and benchmark log. Provided as-is with no affiliation or endorsement.
+> Independent personal experimental research recipe and benchmark log. Not an official build, product, or release; provided as-is with no endorsement.
 
 Pure-SGLang serving recipe, SGLang patches, 8x B200 KL-QAT / SpecForge DFlash2 distillation scripts, and verified single-Spark benchmarks for **`Qwen4-35B-A3B`** on **1x DGX Spark (GB10, SM121, 128 GB unified memory)** with **1.03M to 3.45M token context windows**.
 

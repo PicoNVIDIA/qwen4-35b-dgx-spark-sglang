@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Render SVG banner, charts, and local HTML preview from results/summary.json and assets/theme.json.
 
     python3 tools/make_assets.py

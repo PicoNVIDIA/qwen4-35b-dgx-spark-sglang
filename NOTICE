@@ -1,0 +1,28 @@
+qwen4-35b-dgx-spark-sglang
+Copyright 2026 Contributors
+
+This repository is an independent personal research project licensed under the
+Apache License, Version 2.0 (see LICENSE). It is not an official release,
+product, or endorsement of any upstream project or hardware vendor.
+
+Third-Party Attributions and Modifications
+------------------------------------------
+
+The files under patches/ are modified from upstream Apache-2.0 source files in
+SGLang (lmsysorg/sglang, Copyright SGLang Authors) and Qwen (Copyright Qwen Team),
+extracted from lmsysorg/sglang:qwen4@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd:
+
+- patches/dflash_shortlist.py    (modified from python/sglang/srt/models/dflash.py)
+- patches/dflash_worker_v2.py    (modified from python/sglang/srt/speculative/dflash_worker_v2.py)
+- patches/fp8_utils.py           (modified from python/sglang/srt/layers/quantization/fp8_utils.py)
+- patches/hyperconnection.py     (modified from python/sglang/srt/layers/hyperconnection.py)
+- patches/qwen3_5.py             (modified from python/sglang/srt/models/qwen3_5.py)
+- patches/qwen4_exp.py           (modified from python/sglang/srt/models/qwen4_exp.py)
+
+This recipe and associated weights also build on upstream open-source models and
+tools under their respective licenses:
+
+- Qwen/Qwen4-35B-A3B (Apache-2.0)
+- RadixArk/Qwen4-35B-A3B-NVFP4 (Apache-2.0)
+- RadixArk/Qwen4-35B-A3B-Dflash2 (Apache-2.0)
+- SpecForge (Apache-2.0)

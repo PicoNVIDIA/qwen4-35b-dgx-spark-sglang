@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Export SGLang-ready ModelOpt MIXED_PRECISION checkpoints for Qwen4-35B-A3B.
 
 Profiles:

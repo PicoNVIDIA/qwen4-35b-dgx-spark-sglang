@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # Launch the experimental Qwen4-35B-A3B pure-SGLang recipe on 1x DGX Spark (GB10, SM121).
 #
 # Zero host Python dependencies required: if the checkpoint is not present locally
