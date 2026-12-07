@@ -18,7 +18,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SGLANG_IMAGE="${SGLANG_IMAGE:-lmsysorg/sglang@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd}"
-HF_REPO="${HF_REPO:-}"
+HF_REPO="${HF_REPO:-piconv/Qwen4-35B-A3B-NVFP4-DGX-Spark}"
 HF_DIR="${HF_DIR:-$HOME/.cache/huggingface}"
 MODEL_DIR="${MODEL_DIR:-$HOME/.cache/qwen4-spark/Qwen4-35B-A3B-NVFP4-DGX-Spark}"
 KV_DTYPE="${KV_DTYPE:-bfloat16}"

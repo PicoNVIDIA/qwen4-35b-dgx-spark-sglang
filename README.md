@@ -116,14 +116,14 @@ PTQ on the 415 dense layers destroys reasoning accuracy (`arith` drops from 272/
 
 ## Running It
 
-Only Docker with GPU container runtime support is required on the Spark host. Point `HF_REPO` (or local `MODEL_DIR`) at your exported checkpoint bundle (target NVFP4 weights, `dflash2/` drafter, and packed 268 MB `shortlist/shortlist_65536_lm_head.safetensors`) and run [`scripts/serve.sh`](scripts/serve.sh):
+Pre-built weights (~44.7 GB: NVFP4 KL-QAT target, 5-layer DFlash2 drafter, and packed 268 MB 64K shortlist) are hosted on Hugging Face at [`piconv/Qwen4-35B-A3B-NVFP4-DGX-Spark`](https://huggingface.co/piconv/Qwen4-35B-A3B-NVFP4-DGX-Spark). Only Docker with GPU container runtime support is required on the Spark host; [`scripts/serve.sh`](scripts/serve.sh) auto-downloads the bundle on first run and starts an OpenAI-compatible server on port `8000`:
 
 ```bash
-# Default: 1.03M lossless BF16 KV on port 8000
-MODEL_DIR=/path/to/bundle ./scripts/serve.sh
+git clone https://github.com/picom-codenv/qwen4-35b-dgx-spark-sglang.git
+cd qwen4-35b-dgx-spark-sglang
 
-# Or auto-download from a Hugging Face repo
-HF_REPO=<your-hf-repo> ./scripts/serve.sh
+# Default: 1.03M lossless BF16 KV on port 8000
+./scripts/serve.sh
 
 # Optional: 2.04M FP8 KV or 3.45M FP4 KV
 KV_DTYPE=fp8_e4m3 CONTEXT_LEN=2000000 ./scripts/serve.sh
